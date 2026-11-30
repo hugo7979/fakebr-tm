@@ -1,7 +1,7 @@
 """Demo para a apresentação: aplica o pipeline a uma notícia NOVA.
 
     python src/demo.py --file minha_noticia.txt     # notícia num ficheiro de texto (UTF-8)
-    python src/demo.py                              # colar a notícia no terminal; terminar com linha vazia
+    python src/demo.py                              # colar a notícia no terminal; terminar com uma linha FIM
     python src/demo.py --exemplo falha              # exemplos do corpus: falsa | verdadeira | falha
 
 Mostra: (1) a previsão do classificador de estilo com a probabilidade; (2) os pedaços de texto que mais
@@ -145,11 +145,16 @@ def read_input(a):
               f" — {ex['porque']}")
         return doc.text
     if a.file:
-        return Path(a.file).read_text(encoding="utf-8")
-    print("Cola a notícia e termina com uma linha vazia (Enter duas vezes):")
+        raw = Path(a.file).read_bytes()
+        try:  # UTF-8 (com ou sem BOM do Bloco de Notas); se falhar, a codificação antiga do Windows
+            return raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return raw.decode("cp1252")
+    # Colar no terminal: o texto pode ter linhas vazias entre parágrafos, por isso termina com FIM
+    print("Cola a notícia (pode ter vários parágrafos) e, numa linha sozinha, escreve FIM e carrega Enter:")
     lines = []
     for line in sys.stdin:
-        if not line.strip() and lines:
+        if line.strip().upper() == "FIM":
             break
         lines.append(line.rstrip("\n"))
     return "\n".join(lines)

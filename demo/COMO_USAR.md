@@ -8,7 +8,7 @@ python src\demo.py --exemplo falsa        # falsa típica (viral, política opin
 python src\demo.py --exemplo verdadeira   # verdadeira típica (STF, fontes)                     -> VERDADEIRA 0.03
 python src\demo.py --exemplo falha        # CASO DE FALHA obrigatório: falsa em estilo jornalístico -> VERDADEIRA 0.05
 python src\demo.py --file noticia.txt     # notícia NOVA guardada num .txt (UTF-8)
-python src\demo.py                        # colar a notícia no terminal e carregar Enter duas vezes
+python src\demo.py                        # colar a notícia no terminal; no fim, escrever FIM numa linha e Enter
 ```
 
 ## Notícia nova (obrigatório na apresentação)
