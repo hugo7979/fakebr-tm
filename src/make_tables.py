@@ -88,7 +88,7 @@ def vocab():
     rows = [[names[r.pipeline], f"{r.tokens:,}".replace(",", r"\,"), f"{r.vocabulario:,}".replace(",", r"\,"),
              f"{r.hapax:,}".replace(",", r"\,"), n(r._5, 1)] for r in v.itertuples()]
     table("tab_vocab", "Efeito de cada passo de pré-processamento no vocabulário (dev, texto completo).",
-          "tab:vocab", "lrrrr", "Pipeline & Tokens & Vocabulário & Hapax & Redução (\\%)", rows, sep="10pt")
+          "tab:vocab", "lrrrr", "Pipeline & Tokens & Vocabulário & Hapax & Redução (\\%)", rows, sep="7pt")
 
 
 def short(name):
@@ -115,12 +115,20 @@ def cv_main():
             rows.append([tex_escape(short(r.config)), f"{n(r.f1_macro_mean)} $\\pm$ {n(r.f1_macro_std)}",
                          f"[{n(r.oof_ci95_lo)}; {n(r.oof_ci95_hi)}]", n(r.oof_f1_verdadeira),
                          n(r.oof_f1_falsa), n(r.segundos, 0)])
+    note = ("``Completo'': texto original; ``normalizado'': versão do corpus em que o texto mais longo de cada "
+            "par foi cortado ao comprimento do mais curto; ``cortado'': primeiras 100 palavras do normalizado.")
+    # Quando o modelo prevê quase só uma classe em cada fold, a média do F1 por fold e o F1 das previsões
+    # out-of-fold juntas (a que se referem o IC e o F1 por classe) afastam-se; assinalamos esses casos.
+    gap = c[(c.f1_macro_mean - c.oof_f1_macro).abs() > 0.02]
+    for r in gap.itertuples():
+        note += (f" Em ``{tex_escape(short(r.config))}'', o modelo prevê quase só uma classe em cada fold: a média "
+                 f"por fold ({n(r.f1_macro_mean)}) difere do F1 das previsões \\emph{{out-of-fold}} juntas "
+                 f"({n(r.oof_f1_macro)}), a que se referem o IC e o F1 por classe.")
     table("tab_cv_main", "Classificação: validação cruzada com 5 folds agrupados por par, no conjunto de "
           "desenvolvimento. F1-macro média $\\pm$ desvio-padrão entre folds; IC95\\% por bootstrap "
           "(1\\,000 reamostragens) sobre as previsões \\emph{out-of-fold}; F1 por classe; tempo total da CV.",
           "tab:cv", "lccccr", "Configuração & F1-macro & IC95\\% & F1$_V$ & F1$_F$ & s", rows,
-          note="``Completo'': texto original; ``normalizado'': versão do corpus com os dois textos de cada par "
-               "cortados ao mesmo comprimento.", size=r"\scriptsize")
+          note=note, size=r"\scriptsize")
 
 
 def ablation():

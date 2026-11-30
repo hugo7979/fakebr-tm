@@ -139,7 +139,11 @@ def describe(model, cv, theta, dev, coh):
             reps.append({"topico": k, "rank": rank, "peso": theta[i, k], "doc_id": dev.doc_id.iloc[i],
                          "classe": "falsa" if dev.label.iloc[i] == 1 else "verdadeira",
                          "inicio_do_texto": " ".join(str(dev.text_norm.iloc[i]).split()[:40])})
-    pd.DataFrame(reps).to_csv(RES / "topicos_documentos.csv", index=False)
+    reps = pd.DataFrame(reps)
+    # O início do texto serve só para interpretar os tópicos; fica num ficheiro à parte, fora do Git
+    # (.gitignore), para nunca entrarem textos do corpus no repositório.
+    reps.to_csv(RES / "topicos_documentos_textos.csv", index=False)
+    reps.drop(columns=["inicio_do_texto"]).to_csv(RES / "topicos_documentos.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(6.5, 0.32 * len(out) + 1))
     lab = [f"T{r.topico}: {' '.join(r.palavras.split()[:4])}" for r in out.itertuples()]

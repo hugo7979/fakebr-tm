@@ -39,12 +39,14 @@ pip install -r requirements.txt
 python run_all.py --final
 ```
 
-Em Mac ou Linux, a ativação do ambiente é `source .venv/bin/activate`.
+Em Mac ou Linux, a ativação do ambiente é `source .venv/bin/activate`. No Mac, com o Python do python.org, se o NLTK falhar a descarregar as *stopwords* (erro de certificado SSL), corram uma vez o `Install Certificates.command` da pasta do Python, ou `pip install certifi` seguido de `export SSL_CERT_FILE=$(python -c "import certifi; print(certifi.where())")`.
 
 `python run_all.py` corre tudo no conjunto de desenvolvimento; `--final` acrescenta a avaliação no teste
 (já feita uma única vez; repeti-la dá os mesmos números). O resultado são os ficheiros em `results/` e as
-tabelas do artigo em `paper/tables/`. Os tempos de execução variam com o computador; todos os outros valores
-devem coincidir. A afinação (`src/tune.py`) e a escolha do número de tópicos (`src/topics.py`) ficam em cache;
+tabelas do artigo em `paper/tables/`. Os tempos de execução e a descrição do hardware variam com o computador; os outros valores
+coincidem (verificado em Linux, Windows e macOS), com duas exceções de uma notícia ou da terceira casa
+decimal, descritas no artigo. Os excertos de texto usados para interpretar os tópicos ficam em
+`results/topicos_documentos_textos.csv`, que está no `.gitignore` e nunca deve ir para o repositório. A afinação (`src/tune.py`) e a escolha do número de tópicos (`src/topics.py`) ficam em cache;
 para as refazer: `python src/tune.py --redo` e `python src/topics.py --reselect`.
 
 ### BERTimbau (Google Colab, GPU)

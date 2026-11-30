@@ -23,5 +23,5 @@ BERTimbau congelado (cortado) & 0,945 $\pm$ 0,007 & [0,939; 0,950] & 0,945 & 0,9
 BERTimbau fine-tuned (cortado) & 0,987 $\pm$ 0,002 & [0,984; 0,990] & 0,987 & 0,987 & 713 \\
 BERTimbau fine-tuned (normalizado) & 0,993 $\pm$ 0,003 & [0,991; 0,995] & 0,993 & 0,993 & 1489 \\
 \bottomrule
-\end{tabular}\par\smallskip{\footnotesize ``Completo'': texto original; ``normalizado'': versão do corpus com os dois textos de cada par cortados ao mesmo comprimento.}
+\end{tabular}\par\smallskip{\footnotesize ``Completo'': texto original; ``normalizado'': versão do corpus em que o texto mais longo de cada par foi cortado ao comprimento do mais curto; ``cortado'': primeiras 100 palavras do normalizado. Em ``como acaba o texto (cortado)'', o modelo prevê quase só uma classe em cada fold: a média por fold (0,395) difere do F1 das previsões \emph{out-of-fold} juntas (0,474), a que se referem o IC e o F1 por classe.}
 \end{table}

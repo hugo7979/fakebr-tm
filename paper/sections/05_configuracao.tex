@@ -39,6 +39,9 @@ Python 3.13 (testado também em 3.14 no Windows), versões fixadas em \texttt{re
 semente 42 em todo o código. O comando \texttt{python run\_all.py} reproduz todas as tabelas;
 o BERTimbau corre num \emph{notebook} no Google Colab (GPU T4) com a mesma divisão e os mesmos folds. Verificámos a reprodutibilidade clonando o repositório
 público numa máquina limpa e correndo esse comando: todas as tabelas de resultados coincidem até
-à última casa decimal, à exceção dos tempos de execução. Dois elementos do grupo repetiram a
-verificação em Windows; só um valor difere, o F1 de palavras com SVM no texto completo
-(0,975 em vez de 0,974 na Tabela~\ref{tab:cv}), por diferenças numéricas do otimizador entre sistemas.
+à última casa decimal, à exceção dos tempos de execução. Os cinco elementos do grupo repetiram a
+verificação nos seus computadores, três em Windows e dois em macOS. As únicas diferenças, mínimas e
+devidas ao otimizador numérico, foram: em alguns computadores, o F1 de palavras com SVM no texto
+completo dá 0,975 em vez de 0,974 (Tabela~\ref{tab:cv}); num deles, uma notícia muda de previsão na
+regressão logística de palavras no texto completo, no teste, sem alterar o F1 arredondado
+(Tabela~\ref{tab:test}).
