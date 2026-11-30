@@ -3,3 +3,4 @@ data/corpus.csv
 __pycache__/
 models/
 results/topicos_documentos_textos.csv
+noticia*.txt

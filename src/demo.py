@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import joblib
+import sklearn
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -51,7 +52,8 @@ def held_out():
 
 def get_classifier(dev):
     ng, mdf, C = char_params()
-    f = MODELS / f"demo_char_logreg_{ng[0]}{ng[1]}_{mdf}_{C}.joblib"
+    # a versão do scikit-learn entra no nome: um modelo guardado por outra versão não se carrega
+    f = MODELS / f"demo_char_logreg_{ng[0]}{ng[1]}_{mdf}_{C}_skl{sklearn.__version__}.joblib"
     if f.exists():
         return joblib.load(f)
     print("  (a treinar o classificador no conjunto de desenvolvimento...)", flush=True)
@@ -67,7 +69,7 @@ def get_classifier(dev):
 def get_topics(dev):
     from topics import doc_tokens, fit_lda, vectorizer
     k = int(pd.read_csv(RES / "topicos_palavras.csv").shape[0])
-    f = MODELS / f"demo_lda_{k}.joblib"
+    f = MODELS / f"demo_lda_{k}_skl{sklearn.__version__}.joblib"
     if f.exists():
         return joblib.load(f)
     print("  (a treinar o modelo de tópicos...)", flush=True)
